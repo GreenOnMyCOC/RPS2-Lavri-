@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Uredi dnevnik</title>
+</head>
+<body>
+
+<h1>Uredi dnevnik</h1>
+<br><br>
+<form action="/uredi/{{podatki['obj'].ID}}" method="POST">
+  <input type="hidden" id="ID" name="ID" value="{{podatki['obj'].ID}}">
+  <label for="visinaID">Višina (cm):</label><br>
+  <input type="text" id="visinaID" name="visina" value="{{podatki['obj'].Visina}}"><br>
+  <label for="tezaID">Teža (kg):</label><br>
+  <input type="text" id="tezaID" name="teza" value="{{podatki['obj'].Teza}}"><br><br>
+  <input type="submit" value="IZRAČUNAJ">
+</form>
+
+{% if podatki['itm'] %}
+<i>Vaš ITM je {{podatki['itm']}}</i>
+{% endif %}
+
+<br><a href="/dnevnik">dnevnik</a>
+</body>
+</html>

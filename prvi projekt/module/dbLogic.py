@@ -35,7 +35,51 @@ def getAll():
     finally:
         cursor.close()
         mydb.close()
-        
+
+def getByID(sID):
+    
+    sql = """
+    SELECT id, datumcas, visina, teza, itm FROM dnevnik
+    WHERE IsDeleted = 0 AND ID = {};
+    """.format(sID)
+    
+    try:
+        mydb = dbConfig.dbConnect()
+        cursor = mydb.cursor()
+        cursor.execute(sql)
+        r = cursor.fetchone()
+        obj = DnevnikObj(r[0], r[1], r[2], r[3], r[4])
+        return obj
+    except:
+        print(sql)
+        return None
+    finally:
+        cursor.close()
+        mydb.close()
+
+def updateData(sID, visina, teza, itm):
+    
+    sql = """
+    UPDATE dnevnik
+    SET visina = {}, teza = {}, itm = {}
+    WHERE ID = {};
+    """.format(visina, teza, itm, sID)
+    
+    try:
+        mydb = dbConfig.dbConnect()
+        cursor = mydb.cursor()
+        cursor.execute(sql)
+        mydb.commit()
+        vrniID = cursor.lastrowid
+        return vrniID
+    except:
+        print(sql)
+        mydb.rollback()
+        return -1
+    finally:
+        cursor.close()
+        mydb.close()
+       
 def insertData(visina, teza, itm):
     
     sql = """
@@ -77,7 +121,7 @@ def deleteItm(id):
     finally:
         cursor.close()
         mydb.close()
-        
+
 def softDeleteItm(id):
     
     sql = """
