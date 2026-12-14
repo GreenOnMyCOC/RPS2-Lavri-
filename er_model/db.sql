@@ -10,7 +10,7 @@ CREATE TABLE if NOT EXISTS Govedo (
     pasma VARCHAR(50) NOT NULL,
     spol ENUM('M', 'Ž') NOT NULL,
     datum_rojstva DATE NOT NULL,
-    status ENUM('Molzna', 'Prodana', 'Poginula', 'Zakol') DEFAULT 'Molzna'
+    status ENUM('Molzna', 'Prodana', 'Poginula', 'Zakol') NOT NULL DEFAULT 'Molzna'
 )ENGINE=InnoDB DEFAULT CHARSET=utf16;
 
 -- 2. Tabela za veterinarje in veterinarske postaje
@@ -19,8 +19,8 @@ CREATE TABLE Veterinarji (
     ime VARCHAR(50) NOT NULL,
     priimek VARCHAR(50) NOT NULL,
     stevilka_licence VARCHAR(30) UNIQUE NOT NULL,
-    veterinarska_postaja VARCHAR(100),
-    telefon VARCHAR(20)
+    veterinarska_postaja VARCHAR(100) NOT NULL,
+    telefon VARCHAR(20) NOT NULL
 );
 
 -- 3. Tabela za katalog zdravil in cepiv
@@ -30,7 +30,7 @@ CREATE TABLE Zdravila (
     ucinkovina VARCHAR(100) NOT NULL,
     karenca_mleko_dni INT NOT NULL DEFAULT 0, -- število dni prepovedi oddaje mleka
     karenca_meso_dni INT NOT NULL DEFAULT 0,  -- število dni prepovedi zakola
-    enota_mere VARCHAR(20) DEFAULT 'ml'  
+    enota_mere VARCHAR(20) NOT NULL DEFAULT 'ml'  
 );
 
 -- 4. Tabela za zdravstvene preglede in posege
