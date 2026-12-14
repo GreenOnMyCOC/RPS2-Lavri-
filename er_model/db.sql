@@ -39,10 +39,10 @@ CREATE TABLE Zdravstveni_pregledi (
     id_goveda INT NOT NULL,
     id_veterinarja INT NOT NULL,
     datum_pregleda DATETIME NOT NULL,
-    simptomi VARCHAR(1000),
+    simptomi VARCHAR(1000) NOT NULL,
     diagnoza VARCHAR(255) NOT NULL,
-    telesna_temperatura DECIMAL(4,1),
-    opombe VARCHAR(1000),
+    telesna_temperatura DECIMAL(4,1) NOT NULL,
+    opombe VARCHAR(1000) NOT NULL,
     FOREIGN KEY (id_goveda) REFERENCES Govedo(id_goveda) ON DELETE RESTRICT,
     FOREIGN KEY (id_veterinarja) REFERENCES Veterinarji(id_veterinarja) ON DELETE RESTRICT
 );
@@ -57,8 +57,8 @@ CREATE TABLE Terapije (
     -- Inekcija v mišico, inekcija v krvni obtok, zaužije skozi usta, nanos na vime
     datum_zacetka DATE NOT NULL,
     datum_konca DATE NOT NULL,
-    konec_karence_mleko DATE, 
-    konec_karence_meso DATE,  
+    konec_karence_mleko DATE NOT NULL, 
+    konec_karence_meso DATE NOT NULL,  
     FOREIGN KEY (id_pregleda) REFERENCES Zdravstveni_pregledi(id_pregleda) ON DELETE CASCADE,
     FOREIGN KEY (id_zdravila) REFERENCES Zdravila(id_zdravila) ON DELETE RESTRICT
 );
